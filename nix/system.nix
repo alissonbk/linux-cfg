@@ -123,8 +123,7 @@ in
     zip
     jq
     unzip
-    qemu_kvm
-    nitrogen
+    qemu_kvm    
     redshift
     flameshot
     i3lock

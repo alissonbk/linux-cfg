@@ -8,12 +8,15 @@
     ./zsh
   ];
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   programs.home-manager.enable = true;
 
+
   # Packages that were previously in users.users.packages
   home.packages = with pkgs; [
+    xwallpaper
+    findutils
     firefox
     google-chrome
     thunderbird
@@ -29,8 +32,7 @@
     curl
     cmatrix
     fastfetch
-    rofi
-    nitrogen
+    rofi    
     thunar
     htop
     git
@@ -84,6 +86,21 @@
   };
 
   fonts.fontconfig.enable = true;
+
+  home.file.".xinitrc" = {
+    executable = true;
+    text = ''
+      #!/bin/sh      
+      
+      while true; do
+        xwallpaper --zoom "$(find ~/wallpapers -type f | shuf -n 1)"
+        sleep 600
+      done &
+      
+      #not sure needed
+      exec i3
+    '';
+  };
 
   home.activation.copyFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     copy_dir() {

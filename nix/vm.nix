@@ -9,6 +9,8 @@
     ./system.nix
   ];
 
+  networking.hostName = "nixvm";
+
   # VM config
   virtualisation.vmVariant = {
     virtualisation.resolution = {

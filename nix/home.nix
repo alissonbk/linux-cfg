@@ -1,18 +1,12 @@
 {
-  config,
   pkgs,
   lib,
   ...
 }:
-let
-  username = "alissonbk";
-in
 {
   imports = [
     ./zsh
   ];
-  home.username = username;
-  home.homeDirectory = lib.mkForce "/home/${username}";
 
   home.stateVersion = "26.05";
 
@@ -85,7 +79,6 @@ in
   };
 
   # File configs
-  #home.file.".config/terminator/config".text = builtins.readFile ./terminatorconfig;
   programs.alacritty = {
     enable = true;
   };

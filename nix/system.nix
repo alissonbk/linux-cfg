@@ -5,7 +5,8 @@
   ...
 }:
 let
-  username = "alissonbk";
+  # machine name doubles as username (set via networking.hostName in each host file)
+  username = config.networking.hostName;
   locale_en = "en_US.UTF-8";
   locale_ptbr = "pt_BR.UTF-8";
 in
@@ -31,8 +32,8 @@ in
 
   # networking
   networking.networkmanager.enable = true;
-  networking.hostName = username;
   networking.wireless.enable = true; # wpa_supplicant
+  networking.firewall.allowedTCPPorts = [ 8000 ];
 
   users.groups.${username} = { };
 
@@ -70,7 +71,6 @@ in
       ];
       configFile = null;
     };
-    displayManager.defaultSession = "none+i3";
     displayManager.lightdm = {
       enable = true;
       greeters.gtk = {
@@ -94,6 +94,7 @@ in
   services.xserver.windowManager.i3.package = pkgs.i3;
   services.printing.enable = true; # Enable CUPS to print documents.
   services.displayManager.autoLogin.user = username;
+  services.displayManager.defaultSession = "none+i3";
   services.gvfs.enable = true; # Mount, trash, and other functionalities
   services.tumbler.enable = true; # Thumbnail support for images
 
@@ -183,5 +184,5 @@ in
   #   };
   # };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

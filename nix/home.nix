@@ -86,21 +86,6 @@
 
   fonts.fontconfig.enable = true;
 
-  home.file.".xinitrc" = {
-    executable = true;
-    text = ''
-      #!/bin/sh      
-      
-      while true; do
-        xwallpaper --zoom "$(find -L ~/wallpapers -type f | shuf -n 1)"
-        sleep 600
-      done &
-      
-      #not sure needed
-      exec i3
-    '';
-  };
-
   xdg.configFile."i3/config".source = ./i3config;
   xdg.configFile."alacritty/alacritty.toml".source = ../dotfiles/.config/alacritty/alacritty-nix.toml;
 

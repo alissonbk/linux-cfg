@@ -9,7 +9,7 @@
 #
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 
-set $mod Mod1
+set $mod Mod4
 set $main_display DisplayPort-1
 set $secondary_display HDMI-A-0
 
@@ -38,6 +38,7 @@ workspace 4 output $main_display
 
 # Exec allways
 exec_always sh ~/Apps/set-display.sh
+exec_always --no-startup-id xwallpaper --zoom "$(find ~/wallpapers -type f | shuf -n 1)"
 #exec_always picom &
 #exec_always nitrogen --restore
 exec_always redshift -x; redshift -O 4500

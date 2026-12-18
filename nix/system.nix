@@ -55,6 +55,20 @@ in
   };
   security.sudo.wheelNeedsPassword = false;
 
+  # Root-owned dirs under $HOME (legacy ansible `become: true` era) block
+  # home-manager activation, which runs as the user. Repair ownership as
+  # root during system activation, before home-manager-<user>.service.
+  system.activationScripts.ensureHomeOwnership = {
+    deps = [ "users" ];
+    text = ''
+      if [ -d /home/${username} ]; then
+        ${pkgs.findutils}/bin/find /home/${username} -maxdepth 4 \
+          ! -user ${username} \
+          -exec ${pkgs.coreutils}/bin/chown ${username}:${username} {} + || true
+      fi
+    '';
+  };
+
   # X configuration
   services.xserver = {
     enable = true;

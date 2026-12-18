@@ -114,8 +114,11 @@ in
   services.tailscale.enable = true;  
 
 
+  # GNOME Keyring (Secret Service) for git-credential-manager
+  services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;
-  
+  security.pam.services.lightdm.enableGnomeKeyring = true;
+
 
   # Enable ssh
   services.sshd.enable = true;
@@ -162,7 +165,6 @@ in
     kubectl
     podman
     fzf
-    git-credential-oauth
     adwaita-icon-theme
     gnome-themes-extra
     dmenu

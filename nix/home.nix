@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
@@ -23,7 +24,6 @@
     jetbrains-toolbox
     #terminator
     alacritty
-    git
     dig
     net-tools
     wget
@@ -34,7 +34,6 @@
     rofi    
     thunar
     htop
-    git
     sxiv
     feh
     lxappearance
@@ -55,12 +54,9 @@
     bat-extras.batgrep
     eza
     discord
-    unzip
-    zip
     ripgrep
     kubectl
     podman
-    git-credential-oauth
     libsecret
     adwaita-icon-theme
     gnome-themes-extra
@@ -87,22 +83,16 @@
   programs.git = {
     enable = true;
 
-    package = pkgs.git.override {
-      withLibsecret = true;
-    };
-
     settings = {
       credential = {
         helper = [
           ""
-          "libsecret"
-          "oauth"
+          (lib.getExe pkgs.git-credential-manager)
         ];
+        credentialStore = "secretservice";
       };
     };
   };
-
-  services.gnome-keyring.enable = true;  
 
   programs.fzf.enable = true;
 

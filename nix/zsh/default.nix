@@ -65,10 +65,6 @@
       export JAVA_HOME=/usr/lib/jvm/default 
       export EDITOR="code --wait"
 
-
-      # fzf
-      #source < (fzf - -zsh)
-
     '';
 
     oh-my-zsh = {

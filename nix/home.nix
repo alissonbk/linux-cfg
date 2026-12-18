@@ -60,7 +60,6 @@
     ripgrep
     kubectl
     podman
-    fzf
     git-credential-oauth
     adwaita-icon-theme
     gnome-themes-extra
@@ -83,6 +82,8 @@
   programs.alacritty = {
     enable = true;
   };
+
+  programs.fzf.enable = true;
 
   fonts.fontconfig.enable = true;
 

@@ -11,6 +11,13 @@
 
   networking.hostName = "nixvm";
 
+  console.keyMap = "us";
+
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "altgr-intl";
+  };
+
   # VM config
   virtualisation.vmVariant = {
     virtualisation.resolution = {

@@ -104,16 +104,6 @@ in
     };
   };
   # System-level i3 for session only (config handled by Home Manager)
-  console.keyMap = "us";
-
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "altgr-intl";
-    #options = "altwin:swap_alt_win";
-  };
-
-  
-
   programs.dconf.enable = true;
   services.xserver.windowManager.i3.package = pkgs.i3;
   services.printing.enable = true; # Enable CUPS to print documents.

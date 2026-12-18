@@ -11,6 +11,13 @@
 
   networking.hostName = "lenovo";
 
+  console.keyMap = "br-abnt2";
+
+  services.xserver.xkb = {
+    layout = "br";
+    model = "abnt2";
+  };
+
   # Bootloader
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

@@ -61,12 +61,12 @@
     kubectl
     podman
     git-credential-oauth
+    libsecret
     adwaita-icon-theme
     gnome-themes-extra
     dejavu_fonts
     meslo-lgs-nf    
-    noto-fonts
-    git-credential-oauth
+    noto-fonts            
   ];
 
   # Picom
@@ -82,6 +82,27 @@
   programs.alacritty = {
     enable = true;
   };
+
+  #Git with https auth
+  programs.git = {
+    enable = true;
+
+    package = pkgs.git.override {
+      withLibsecret = true;
+    };
+
+    settings = {
+      credential = {
+        helper = [
+          ""
+          "libsecret"
+          "oauth"
+        ];
+      };
+    };
+  };
+
+  services.gnome-keyring.enable = true;  
 
   programs.fzf.enable = true;
 

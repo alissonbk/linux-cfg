@@ -113,6 +113,8 @@ in
   services.tumbler.enable = true; # Thumbnail support for images
   services.tailscale.enable = true;  
 
+
+  security.pam.services.login.enableGnomeKeyring = true;
   
 
   # Enable ssh

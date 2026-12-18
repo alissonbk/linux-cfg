@@ -1,5 +1,5 @@
 [window]
-opacity = 0.4  # Set between 0.0 (transparent) and 1.0 (opaque)
+opacity = 0.6  # Set between 0.0 (transparent) and 1.0 (opaque)
 blur = true
 
 [font.normal]

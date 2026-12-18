@@ -62,7 +62,9 @@
     gnome-themes-extra
     dejavu_fonts
     meslo-lgs-nf    
-    noto-fonts            
+    noto-fonts       
+    shadps4     
+    shadps4-qtlauncher
   ];
 
   # Picom

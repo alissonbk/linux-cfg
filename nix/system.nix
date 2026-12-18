@@ -33,7 +33,15 @@ in
   # networking
   networking.networkmanager.enable = true;
   networking.wireless.enable = true; # wpa_supplicant
-  networking.firewall.allowedTCPPorts = [ 8000 ];
+  networking.firewall = {
+    trustedInterfaces = [ "tailscale0" ];
+    allowedUDPPorts = [ 
+      41641 # tailscale wireguard peer-to-peer port
+    ]; 
+    allowedTCPPorts = [ 
+      8000 
+    ];
+  };  
 
   users.groups.${username} = { };
 
@@ -104,6 +112,8 @@ in
     #options = "altwin:swap_alt_win";
   };
 
+  
+
   programs.dconf.enable = true;
   services.xserver.windowManager.i3.package = pkgs.i3;
   services.printing.enable = true; # Enable CUPS to print documents.
@@ -111,7 +121,8 @@ in
   services.displayManager.defaultSession = "none+i3";
   services.gvfs.enable = true; # Mount, trash, and other functionalities
   services.tumbler.enable = true; # Thumbnail support for images
-
+  services.tailscale.enable = true;  
+  
   # Enable ssh
   services.sshd.enable = true;
 
@@ -164,6 +175,8 @@ in
     i3status
     i3lock
     i3blocks
+    element-desktop
+    tailscale
   ];
 
   fonts.packages = with pkgs; [

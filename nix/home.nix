@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   ...
 }:
 {
@@ -93,7 +92,7 @@
       #!/bin/sh      
       
       while true; do
-        xwallpaper --zoom "$(find ~/wallpapers -type f | shuf -n 1)"
+        xwallpaper --zoom "$(find -L ~/wallpapers -type f | shuf -n 1)"
         sleep 600
       done &
       
@@ -102,25 +101,15 @@
     '';
   };
 
-  home.activation.copyFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    copy_dir() {
-      local src="$1" dest="$HOME/$2"
-      rm -rf "$dest"
-      mkdir -p "$dest"
-      cp -rT --no-preserve=mode "$src" "$dest"
-      chmod -R 755 "$dest"
-    }
-    copy_file() {
-      local src="$1" dest="$HOME/$2"
-      rm -rf "$dest"
-      cp -rT --no-preserve=mode "$src" "$dest"
-      chmod -R 755 "$dest"
-    }
+  xdg.configFile."i3/config".source = ./i3config;
+  xdg.configFile."alacritty/alacritty.toml".source = ../dotfiles/.config/alacritty/alacritty-nix.toml;
 
-    copy_file "${./i3config}" ".config/i3/config"
-    mkdir -p "$HOME/.config/alacritty"
-    copy_file "${../dotfiles/.config/alacritty/alacritty-nix.toml}" ".config/alacritty/alacritty.toml"
-    copy_dir "${../scripts}"    "Apps"
-    copy_dir "${../wallpapers}" "wallpapers"
-  '';
+  home.file."Apps" = {
+    source = ../scripts;
+    recursive = true;
+  };
+  home.file."wallpapers" = {
+    source = ../wallpapers;
+    recursive = true;
+  };
 }
